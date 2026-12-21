@@ -1,0 +1,25 @@
+[project]
+name = "geomag"
+version = "0.1.0"
+description = "Física de partículas en el campo geomagnético para animaciones verticales"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "numpy>=2.1",
+    "numba>=0.61",
+    "matplotlib>=3.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/geomag"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

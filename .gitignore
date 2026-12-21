@@ -1,0 +1,51 @@
+# Nota: en .gitignore los comentarios van en su propia línea; un "#" al final de un patrón
+# lo vuelve parte del patrón y deja de ignorar.
+
+# ── Resultados generados (se regeneran con los scripts) ─────────────────
+# Corridas .npz
+data/
+# Secuencias PNG y MP4 de cada video
+renders/
+
+# ── Videos: van a redes sociales, no al repositorio ─────────────────────
+# En el repo solo hay GIFs ligeros en docs/media/ (scripts/make_gif.sh).
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.m4v
+*.mxf
+
+# ── Premiere Pro: proyectos, cachés y autoguardados ─────────────────────
+*.prproj
+Adobe Premiere Pro Auto-Save/
+Adobe Premiere Pro Audio Previews/
+Adobe Premiere Pro Video Previews/
+Adobe Premiere Pro Captured Audio/
+*.cfa
+*.pek
+*.prmdc
+
+# ── Python ──────────────────────────────────────────────────────────────
+.venv/
+# También guarda la caché de Numba (.nbi, .nbc)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+.env
+
+# ── Sistema y editores ──────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*~

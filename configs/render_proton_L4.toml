@@ -1,0 +1,18 @@
+# Render del Video B (borrador sencillo). Lee la corrida, nunca recalcula física.
+
+[input]
+run_path = "data/proton_10MeV_L4.npz"
+
+[timing]
+fps = 30
+time_compression = 5.0   # segundos de física por segundo de video; se rotula en pantalla
+t_start_s = 0.0
+t_end_s = 75.0           # una vuelta de deriva medida (72.6 s) y un poco más
+
+[camera]
+elevation_deg = 22.0
+azimuth_start_deg = -20.0
+azimuth_end_deg = 25.0   # giro lento de la cámara para que se lea el 3D
+
+[output]
+frames_dir = "renders/proton_L4_frames"

@@ -1,0 +1,26 @@
+# Video B: protón atrapado en el dipolo terrestre (centrado y sin inclinar).
+
+[particle]
+species = "proton"
+energy_MeV = 10.0
+equatorial_pitch_deg = 30.0
+
+[field]
+# IGRF-14, época 2025, en nT. B0 = sqrt(g10² + g11² + h11²).
+g10_nT = -29350.0
+g11_nT = -1410.3
+h11_nT = 4545.5
+earth_radius_m = 6371200.0  # radio de referencia de IGRF
+L = 4.0
+
+[integration]
+steps_per_mirror_gyroperiod = 40  # el giro más rápido ocurre en el punto espejo
+t_end_s = 80.0                    # algo más de una vuelta de deriva
+save_every_steps = 5
+
+[boundaries]
+atmosphere_altitude_km = 100.0  # por debajo, el protón se pierde contra la atmósfera
+escape_radius_RE = 10.0         # cerca de la magnetopausa diurna; ahí el dipolo deja de valer
+
+[output]
+path = "data/proton_10MeV_L4.npz"

@@ -1,0 +1,38 @@
+# "Tres protones, tres destinos": mismo punto de partida y misma dirección; solo cambia la energía.
+#
+# A 100 MeV el movimiento es caótico: cambiar B0 en 1 parte en 10⁶ cambia el momento del choque.
+# En 24 corridas así perturbadas, 22 chocaron en menos de 180 s (mediana ≈ 30 s). El destino es
+# típico; el instante no. Por eso el video lo rotula como "un ejemplo".
+
+[launch]
+species = "proton"
+equatorial_pitch_deg = 30.0
+
+[[protons]]
+energy_MeV = 10.0
+
+[[protons]]
+energy_MeV = 100.0
+
+[[protons]]
+energy_MeV = 1000.0
+
+[field]
+# IGRF-14, época 2025, en nT. B0 = sqrt(g10² + g11² + h11²).
+g10_nT = -29350.0
+g11_nT = -1410.3
+h11_nT = 4545.5
+earth_radius_m = 6371200.0
+L = 4.0
+
+[integration]
+steps_per_mirror_gyroperiod = 40
+t_end_s = 60.0  # el de 100 MeV choca a los 43.2 s con estos parámetros exactos
+save_every_steps = 1  # paso fino: el de 1 GeV cruza la vista en ~0.05 s
+
+[boundaries]
+atmosphere_altitude_km = 100.0
+escape_radius_RE = 10.0
+
+[output]
+path = "data/three_protons_L4.npz"

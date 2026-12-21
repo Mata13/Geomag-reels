@@ -1,0 +1,19 @@
+# Render de "Tres protones, tres destinos". Lee la corrida, nunca recalcula física.
+
+[input]
+run_path = "data/three_protons_L4.npz"
+
+[timing]
+fps = 30
+# Velocidad del tiempo (s de física por s de video) en puntos clave; se interpola suave.
+# Cámara lenta ×1/50 para ver salir al de 1 GeV, luego sube a ×5 hasta pasar el choque (43.2 s).
+keyframe_video_s = [0.0, 3.0, 7.0, 18.0]
+keyframe_rate = [0.02, 0.02, 5.0, 5.0]
+
+[camera]
+elevation_deg = 22.0
+azimuth_start_deg = -20.0
+azimuth_end_deg = 60.0  # el punto de impacto (lat 59°, lon 57°) queda de frente al chocar
+
+[output]
+frames_dir = "renders/three_protons_frames"
