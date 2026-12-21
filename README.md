@@ -276,7 +276,5 @@ estela (`trail.py`), así que un video nuevo solo escribe su propio texto y su l
 
 ---
 
-## Licencia
-
-Aún sin licencia. Mientras no exista un archivo `LICENSE`, el código y los videos quedan con
-todos los derechos reservados.
+## License
+This project is licensed under the MIT License. See the [MIT License](LICENSE.txt) file for more details.
